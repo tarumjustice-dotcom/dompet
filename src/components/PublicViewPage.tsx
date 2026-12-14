@@ -15,6 +15,7 @@ import {
   Check,
   X,
   Lock,
+  Table2,
 } from 'lucide-react';
 import {
   Transaction,
@@ -188,10 +189,19 @@ export const PublicViewPage: React.FC<PublicViewPageProps> = ({
 
           {/* Public Header Actions */}
           <div className="flex items-center gap-2">
+            <a
+              href="/laporan.html"
+              className="neu-btn px-3 py-2 rounded-2xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-600 flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              title="Buka tabel seluruh transaksi"
+            >
+              <Table2 size={14} className="text-orange-500" />
+              <span className="hidden sm:inline">Tabel Laporan</span>
+            </a>
+
             <button
               type="button"
               onClick={handleCopyPublicLink}
-              className="neu-btn px-3 py-2 rounded-2xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-600 flex items-center gap-1.5 cursor-pointer"
+              className="neu-btn px-3 py-2 rounded-2xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-600 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
               title="Salin tautan halaman publik"
             >
               {copiedLink ? (

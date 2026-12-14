@@ -14,6 +14,7 @@ import {
   Tag,
   Eye,
   Mail,
+  Table2,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -200,6 +201,24 @@ export const Header: React.FC<HeaderProps> = ({
                     <span>Halaman Publik (Hanya Lihat)</span>
                   </button>
                 )}
+
+                <a
+                  href="/dompet.html"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="w-full px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] flex items-center gap-2.5 transition-colors cursor-pointer"
+                >
+                  <Wallet size={16} className="text-orange-500" />
+                  <span>Dompet (dompet.html)</span>
+                </a>
+
+                <a
+                  href="/laporan.html"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="w-full px-3 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] flex items-center gap-2.5 transition-colors cursor-pointer"
+                >
+                  <Table2 size={16} className="text-orange-500" />
+                  <span>Tabel Laporan (laporan.html)</span>
+                </a>
               </div>
 
               <div className="border-t border-black/[0.05] dark:border-white/[0.06]" />
