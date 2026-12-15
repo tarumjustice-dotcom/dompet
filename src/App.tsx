@@ -14,8 +14,12 @@ import { ExportModal } from './components/ExportModal';
 import { LoanModal } from './components/LoanModal';
 import { CategoryModal } from './components/CategoryModal';
 import { GmailConfirmModal } from './components/GmailConfirmModal';
+import { GoogleDriveModal } from './components/GoogleDriveModal';
+import { GoogleSheetsModal } from './components/GoogleSheetsModal';
+import { GoogleCalendarModal } from './components/GoogleCalendarModal';
 import { PublicViewPage } from './components/PublicViewPage';
 import { Transaction, LoanRecord, Squad, Member, CategoryItem } from './types';
+import { KeuanganIdentBackupPayload } from './services/drive';
 import {
   getInitialTransactions,
   DEFAULT_LOANS,
@@ -223,6 +227,9 @@ export default function App() {
   const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
   const [isLoanModalOpen, setIsLoanModalOpen] = useState<boolean>(false);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState<boolean>(false);
+  const [isDriveModalOpen, setIsDriveModalOpen] = useState<boolean>(false);
+  const [isSheetsModalOpen, setIsSheetsModalOpen] = useState<boolean>(false);
+  const [isCalendarModalOpen, setIsCalendarModalOpen] = useState<boolean>(false);
 
   // Gmail Workspace Auth & Auto-send Expense Confirmation State
   const [gmailConnected, setGmailConnected] = useState<boolean>(false);
@@ -423,6 +430,35 @@ export default function App() {
     setEditingTransaction(null);
   };
 
+  const handleRestoreFromDriveBackup = (payload: KeuanganIdentBackupPayload) => {
+    if (Array.isArray(payload.transactions)) {
+      setTransactions(payload.transactions);
+    }
+    if (Array.isArray(payload.loans)) {
+      setLoans(payload.loans);
+    }
+    if (Array.isArray(payload.squads) && payload.squads.length > 0) {
+      setSquads(payload.squads);
+    }
+    if (Array.isArray(payload.members) && payload.members.length > 0) {
+      setMembers(payload.members);
+    }
+    if (Array.isArray(payload.categories) && payload.categories.length > 0) {
+      setCategories(payload.categories);
+    }
+    setEditingTransaction(null);
+  };
+
+  const handleImportFromSheets = (imported: Omit<Transaction, 'id' | 'createdAt'>[]) => {
+    const baseTime = Date.now();
+    const newRecords: Transaction[] = imported.map((item, idx) => ({
+      ...item,
+      id: `tx-sheet-${baseTime}-${idx}-${Math.random().toString(36).substring(2, 6)}`,
+      createdAt: baseTime + idx,
+    }));
+    setTransactions((prev) => [...newRecords, ...prev]);
+  };
+
   // Category Handlers
   const handleAddCategory = (categoryData: Omit<CategoryItem, 'id'>) => {
     const newCat: CategoryItem = {
@@ -514,7 +550,9 @@ export default function App() {
         onOpenExportModal={() => setIsExportModalOpen(true)}
         onOpenLoanModal={() => setIsLoanModalOpen(true)}
         onOpenCategoryModal={() => setIsCategoryModalOpen(true)}
-        onOpenPublicPage={enterPublicMode}
+        onOpenDriveModal={() => setIsDriveModalOpen(true)}
+        onOpenSheetsModal={() => setIsSheetsModalOpen(true)}
+        onOpenCalendarModal={() => setIsCalendarModalOpen(true)}
         onLogout={handleLogout}
         unpaidLoansCount={unpaidLoansCount}
         gmailConnected={gmailConnected}
@@ -649,12 +687,16 @@ export default function App() {
         transactions={transactions}
         onRestoreDefaults={handleRestoreDefaults}
         onClearAll={handleClearAll}
+        onOpenDriveModal={() => setIsDriveModalOpen(true)}
+        onOpenSheetsModal={() => setIsSheetsModalOpen(true)}
       />
 
       <LoanModal
         isOpen={isLoanModalOpen}
         onClose={() => setIsLoanModalOpen(false)}
         loans={loans}
+        members={members}
+        squads={squads}
         onAddLoan={handleAddLoan}
         onToggleStatus={handleToggleLoanStatus}
         onDeleteLoan={handleDeleteLoan}
@@ -674,11 +716,52 @@ export default function App() {
         onClose={handleCloseGmailModal}
       />
 
+      <GoogleDriveModal
+        isOpen={isDriveModalOpen}
+        onClose={() => setIsDriveModalOpen(false)}
+        googleConnected={gmailConnected}
+        googleUserEmail={gmailUserEmail}
+        isAuthenticating={isGmailAuthenticating}
+        authError={gmailSendError}
+        onGoogleSignIn={handleGoogleSignIn}
+        onGoogleSignOut={handleGoogleSignOut}
+        transactions={transactions}
+        loans={loans}
+        squads={squads}
+        members={members}
+        categories={categories}
+        onRestoreBackupData={handleRestoreFromDriveBackup}
+      />
+
+      <GoogleSheetsModal
+        isOpen={isSheetsModalOpen}
+        onClose={() => setIsSheetsModalOpen(false)}
+        googleConnected={gmailConnected}
+        googleUserEmail={gmailUserEmail}
+        isAuthenticating={isGmailAuthenticating}
+        authError={gmailSendError}
+        onGoogleSignIn={handleGoogleSignIn}
+        onGoogleSignOut={handleGoogleSignOut}
+        transactions={transactions}
+        loans={loans}
+        onImportTransactions={handleImportFromSheets}
+      />
+
+      <GoogleCalendarModal
+        isOpen={isCalendarModalOpen}
+        onClose={() => setIsCalendarModalOpen(false)}
+        googleConnected={gmailConnected}
+        googleUserEmail={gmailUserEmail}
+        isAuthenticating={isGmailAuthenticating}
+        authError={gmailSendError}
+        onGoogleSignIn={handleGoogleSignIn}
+        onGoogleSignOut={handleGoogleSignOut}
+        loans={loans}
+      />
+
       {/* Footer */}
       <footer className="mt-12 border-t border-black/[0.04] dark:border-white/[0.05] py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-        <p>
-          Keuangan Ident · Pelacak Keuangan Harian Sederhana & Taktil
-        </p>
+        <p>@NVY25 - 2026</p>
       </footer>
     </div>
   );

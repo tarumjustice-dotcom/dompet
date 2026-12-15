@@ -32,20 +32,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
     setIsLoading(true);
 
     setTimeout(() => {
-      // Validate credentials: username admin, password Admin123
       if (username.trim() === 'admin' && password === 'Admin123') {
         onLoginSuccess();
       } else {
-        setError('Username atau password salah! (Gunakan: admin / Admin123)');
+        setError('Username atau password salah!');
         setIsLoading(false);
       }
     }, 300);
-  };
-
-  const handleAutoFill = () => {
-    setUsername('admin');
-    setPassword('Admin123');
-    setError('');
   };
 
   return (
@@ -62,25 +55,25 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         </button>
       </div>
 
-      {/* 3D Title Kicker */}
+      {/* Title Kicker */}
       <div className="text-center mb-6">
-        <span className="text-xl md:text-2xl font-black tracking-tight text-slate-600 dark:text-slate-400 select-none">
-          3D Login Page
+        <span className="text-xl md:text-2xl font-black tracking-tight text-orange-600 dark:text-orange-400 select-none">
+          CATATAN KEUANGAN
         </span>
       </div>
 
-      {/* Main Neumorphic 3D Card (modeled after the uploaded Aduok 3D Login) */}
+      {/* Main Neumorphic 3D Card */}
       <div className="w-full max-w-sm neu-flat p-8 rounded-[36px] relative animate-fade-in">
         {/* Brand Header */}
         <div className="text-center mb-7">
           <div className="w-14 h-14 rounded-2xl neu-convex mx-auto flex items-center justify-center text-orange-600 dark:text-orange-400 mb-3 shadow-md">
             <Wallet size={28} className="stroke-[2.5]" />
           </div>
-          <h2 className="text-xl font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">
-            Keuangan Ident
+          <h2 className="text-xl font-extrabold text-orange-600 dark:text-orange-400 tracking-tight">
+            UNIT IDENTIFIKASI
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Masuk untuk mengakses pelacak keuangan
+            catatan keuangan unit identifikasi
           </p>
         </div>
 
@@ -95,7 +88,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <div className="neu-sunken rounded-2xl px-4 py-3 flex items-center gap-2.5 transition-all focus-within:ring-2 focus-within:ring-orange-500/30">
               <input
                 type="text"
-                placeholder="Username (admin)"
+                placeholder="Masukkan username"
                 value={username}
                 onChange={(e) => {
                   setUsername(e.target.value);
@@ -116,7 +109,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <div className="neu-sunken rounded-2xl px-4 py-3 flex items-center gap-2.5 transition-all focus-within:ring-2 focus-within:ring-orange-500/30">
               <input
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Password (Admin123)"
+                placeholder="Masukkan password"
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
@@ -143,64 +136,45 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             </div>
           )}
 
-          {/* Sign In Button (Tactile 3D Neumorphic Button) */}
+          {/* Masuk Button */}
           <div className="pt-2">
             <button
               type="submit"
               disabled={isLoading}
               className="w-full py-3.5 rounded-2xl neu-btn-primary font-bold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg active:scale-[0.98] transition-transform"
             >
-              <span>{isLoading ? 'Memeriksa...' : 'Sign In'}</span>
+              <span>{isLoading ? 'Memeriksa...' : 'Masuk'}</span>
               <ArrowRight size={16} />
-            </button>
-          </div>
-
-          {/* Preset Fill Helper */}
-          <div className="pt-2 text-center">
-            <button
-              type="button"
-              onClick={handleAutoFill}
-              className="text-[11px] text-orange-600 dark:text-orange-400 hover:underline font-medium cursor-pointer"
-            >
-              Isi Otomatis Akun Admin (admin / Admin123)
             </button>
           </div>
         </form>
 
-        {/* Public View Entry & Standalone HTML Links */}
-        <div className="mt-5 pt-4 border-t border-black/[0.04] dark:border-white/[0.05] space-y-2">
-          {onOpenPublicPage && (
+        {/* Single Public View Button */}
+        <div className="mt-5 pt-4 border-t border-black/[0.04] dark:border-white/[0.05]">
+          {onOpenPublicPage ? (
             <button
               type="button"
               onClick={onOpenPublicPage}
               className="neu-btn w-full py-2.5 px-4 rounded-2xl text-xs font-bold text-orange-600 dark:text-orange-400 hover:text-orange-700 flex items-center justify-center gap-2 cursor-pointer"
             >
               <Eye size={15} />
-              <span>Buka Halaman Publik (Hanya Lihat)</span>
+              <span>Lihat Laporan Keuangan</span>
             </button>
-          )}
-          <div className="grid grid-cols-2 gap-2 text-center">
+          ) : (
             <a
               href="/dompet.html"
-              className="neu-btn py-2 px-3 rounded-xl text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+              className="neu-btn w-full py-2.5 px-4 rounded-2xl text-xs font-bold text-orange-600 dark:text-orange-400 hover:text-orange-700 flex items-center justify-center gap-2"
             >
-              dompet.html
+              <Eye size={15} />
+              <span>Lihat Laporan Keuangan</span>
             </a>
-            <a
-              href="/laporan.html"
-              className="neu-btn py-2 px-3 rounded-xl text-[11px] font-bold text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
-            >
-              laporan.html
-            </a>
-          </div>
+          )}
         </div>
 
-        {/* Footer credentials reminder */}
+        {/* Footer */}
         <div className="mt-4 pt-4 border-t border-black/[0.04] dark:border-white/[0.05] text-center">
-          <div className="text-[11px] text-slate-400 dark:text-slate-500">
-            Username: <strong className="text-slate-700 dark:text-slate-300 font-mono">admin</strong>
-            <span className="mx-1.5">·</span>
-            Password: <strong className="text-slate-700 dark:text-slate-300 font-mono">Admin123</strong>
+          <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wide">
+            @NVY25 - 2026
           </div>
         </div>
       </div>

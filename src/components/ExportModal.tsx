@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Download, RotateCcw, Trash2, Check, FileSpreadsheet, ShieldAlert, FolderArchive } from 'lucide-react';
+import { X, Download, RotateCcw, Trash2, Check, FileSpreadsheet, ShieldAlert, FolderArchive, HardDrive } from 'lucide-react';
 import { Transaction } from '../types';
 
 interface ExportModalProps {
@@ -8,6 +8,8 @@ interface ExportModalProps {
   transactions: Transaction[];
   onRestoreDefaults: () => void;
   onClearAll: () => void;
+  onOpenDriveModal?: () => void;
+  onOpenSheetsModal?: () => void;
 }
 
 export const ExportModal: React.FC<ExportModalProps> = ({
@@ -16,6 +18,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
   transactions,
   onRestoreDefaults,
   onClearAll,
+  onOpenDriveModal,
+  onOpenSheetsModal,
 }) => {
   const [confirmClear, setConfirmClear] = useState<boolean>(false);
   const [downloadSuccess, setDownloadSuccess] = useState<boolean>(false);
@@ -107,6 +111,34 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               </>
             )}
           </button>
+
+          {onOpenDriveModal && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenDriveModal();
+              }}
+              className="neu-btn w-full py-2.5 rounded-xl text-xs font-bold text-orange-600 dark:text-orange-400 flex items-center justify-center gap-1.5 cursor-pointer hover:text-orange-700"
+            >
+              <HardDrive size={15} />
+              <span>Cadangkan & Kelola di Google Drive</span>
+            </button>
+          )}
+
+          {onOpenSheetsModal && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenSheetsModal();
+              }}
+              className="neu-btn w-full py-2.5 rounded-xl text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center justify-center gap-1.5 cursor-pointer hover:text-emerald-700"
+            >
+              <FileSpreadsheet size={15} />
+              <span>Ekspor & Sinkronkan ke Google Sheets</span>
+            </button>
+          )}
         </div>
 
         {/* Section: Download Source Code Project (ZIP) */}

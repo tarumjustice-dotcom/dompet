@@ -7,8 +7,8 @@
     --text-primary: #2d3748;
     --text-secondary: #718096;
     --text-muted: #a0aec0;
-    --neu-shadow-dark: rgba(166, 180, 200, 0.6);
-    --neu-shadow-light: rgba(255, 255, 255, 0.95);
+    --neu-shadow-dark: rgba(145, 161, 185, 0.78);
+    --neu-shadow-light: rgba(255, 255, 255, 0.98);
     --accent-teal: #0d9488;
     --accent-emerald: #059669;
     --accent-rose: #e11d48;
@@ -19,8 +19,8 @@
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
-    --neu-shadow-dark: rgba(10, 13, 20, 0.75);
-    --neu-shadow-light: rgba(40, 49, 68, 0.5);
+    --neu-shadow-dark: rgba(5, 8, 14, 0.88);
+    --neu-shadow-light: rgba(48, 59, 82, 0.62);
     --accent-teal: #14b8a6;
     --accent-emerald: #10b981;
     --accent-rose: #f43f5e;
@@ -38,61 +38,61 @@
 /* 3D Neumorphic Surface Styles */
 .neu-flat {
   background: var(--bg-main);
-  box-shadow: 6px 6px 14px var(--neu-shadow-dark), -6px -6px 14px var(--neu-shadow-light);
+  box-shadow: 8px 8px 18px var(--neu-shadow-dark), -8px -8px 18px var(--neu-shadow-light);
 }
 
 .neu-convex {
   background: linear-gradient(145deg, #f0f5fc, #e4eaf2);
-  box-shadow: 7px 7px 15px var(--neu-shadow-dark), -7px -7px 15px var(--neu-shadow-light);
+  box-shadow: 9px 9px 19px var(--neu-shadow-dark), -9px -9px 19px var(--neu-shadow-light);
 }
 
 .dark .neu-convex {
   background: linear-gradient(145deg, #1c2230, #151a24);
-  box-shadow: 7px 7px 15px var(--neu-shadow-dark), -7px -7px 15px var(--neu-shadow-light);
+  box-shadow: 9px 9px 19px var(--neu-shadow-dark), -9px -9px 19px var(--neu-shadow-light);
 }
 
 .neu-sunken {
   background: var(--bg-main);
-  box-shadow: inset 4px 4px 8px var(--neu-shadow-dark), inset -4px -4px 8px var(--neu-shadow-light);
+  box-shadow: inset 5px 5px 10px var(--neu-shadow-dark), inset -5px -5px 10px var(--neu-shadow-light);
 }
 
 .neu-sunken-sm {
   background: var(--bg-main);
-  box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -2px -2px 5px var(--neu-shadow-light);
+  box-shadow: inset 3px 3px 6px var(--neu-shadow-dark), inset -3px -3px 6px var(--neu-shadow-light);
 }
 
 .neu-btn {
   background: var(--bg-main);
-  box-shadow: 5px 5px 12px var(--neu-shadow-dark), -5px -5px 12px var(--neu-shadow-light);
+  box-shadow: 6px 6px 15px var(--neu-shadow-dark), -6px -6px 15px var(--neu-shadow-light);
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .neu-btn:hover {
-  box-shadow: 6px 6px 14px var(--neu-shadow-dark), -6px -6px 14px var(--neu-shadow-light);
+  box-shadow: 8px 8px 18px var(--neu-shadow-dark), -8px -8px 18px var(--neu-shadow-light);
   transform: translateY(-1px);
 }
 
 .neu-btn:active, .neu-btn-active {
-  box-shadow: inset 3px 3px 6px var(--neu-shadow-dark), inset -3px -3px 6px var(--neu-shadow-light) !important;
+  box-shadow: inset 4px 4px 8px var(--neu-shadow-dark), inset -4px -4px 8px var(--neu-shadow-light) !important;
   transform: translateY(0px) !important;
 }
 
 .neu-btn-primary {
   background: linear-gradient(145deg, #f97316, #ea580c);
   color: white;
-  box-shadow: 5px 5px 14px rgba(249, 115, 22, 0.35), -3px -3px 10px var(--neu-shadow-light);
+  box-shadow: 6px 6px 16px rgba(249, 115, 22, 0.45), -4px -4px 12px var(--neu-shadow-light);
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .neu-btn-primary:hover {
   background: linear-gradient(145deg, #fb923c, #f97316);
-  box-shadow: 6px 6px 16px rgba(249, 115, 22, 0.45), -4px -4px 12px var(--neu-shadow-light);
+  box-shadow: 8px 8px 20px rgba(249, 115, 22, 0.55), -5px -5px 14px var(--neu-shadow-light);
   transform: translateY(-1px);
 }
 
 .neu-btn-primary:active {
   background: #ea580c;
-  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.2);
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.35), inset -4px -4px 8px rgba(255, 255, 255, 0.22);
   transform: translateY(0px);
 }
 

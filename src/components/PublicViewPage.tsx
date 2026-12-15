@@ -169,7 +169,7 @@ export const PublicViewPage: React.FC<PublicViewPageProps> = ({
   return (
     <div className="min-h-screen pb-16 flex flex-col transition-colors selection:bg-orange-500/20">
       {/* Public Read-Only Header */}
-      <header className="sticky top-0 z-30 px-4 md:px-8 py-3 backdrop-blur-md bg-opacity-95 transition-colors border-b border-black/[0.04] dark:border-white/[0.05]">
+      <header className="sticky top-0 z-30 px-4 md:px-8 py-3 backdrop-blur-md bg-white/70 dark:bg-slate-900/75 transition-colors border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           {/* Brand + Read-Only Badge */}
           <div className="flex items-center gap-2.5">
@@ -177,9 +177,9 @@ export const PublicViewPage: React.FC<PublicViewPageProps> = ({
               <Wallet size={18} className="stroke-[2.5]" />
             </div>
             <div>
-              <h1 className="text-base md:text-xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100 flex flex-wrap items-center gap-2">
+              <h1 className="text-base md:text-xl font-extrabold tracking-tight text-black dark:text-white flex flex-wrap items-center gap-2">
                 <span>Keuangan Ident</span>
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-300 inline-flex items-center gap-1">
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 inline-flex items-center gap-1">
                   <Eye size={12} />
                   Halaman Publik · Hanya Lihat
                 </span>
@@ -430,6 +430,74 @@ export const PublicViewPage: React.FC<PublicViewPageProps> = ({
               );
             })}
           </div>
+        </div>
+
+        {/* Catatan Hutang & Pinjaman (Hanya Lihat) */}
+        <div className="neu-flat p-5 md:p-6 rounded-3xl space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <HandCoins size={17} className="text-orange-500" />
+                <span>Catatan Hutang & Pinjaman (Hanya Lihat)</span>
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Daftar piutang dan hutang aktif saat ini
+              </p>
+            </div>
+            <span className="text-xs font-mono font-bold text-orange-600 dark:text-orange-400">
+              {loans.length} catatan · {unpaidLoansCount} belum lunas
+            </span>
+          </div>
+
+          {loans.length === 0 ? (
+            <div className="neu-sunken-sm p-6 rounded-2xl text-center text-xs text-slate-500 dark:text-slate-400">
+              Tidak ada catatan hutang atau pinjaman saat ini.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {loans.map((loan) => {
+                const isUnpaid = loan.status === 'unpaid';
+                const isLent = loan.type === 'lent';
+                return (
+                  <div
+                    key={loan.id}
+                    className={`neu-flat p-3.5 rounded-2xl flex items-center justify-between gap-3 ${
+                      !isUnpaid ? 'opacity-65' : ''
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
+                          {loan.personName}
+                        </span>
+                        <span
+                          className={`text-[10px] font-semibold ${
+                            isUnpaid
+                              ? 'text-amber-600 dark:text-amber-400'
+                              : 'text-emerald-600 dark:text-emerald-400'
+                          }`}
+                        >
+                          · {isUnpaid ? 'Belum Lunas' : 'Lunas'}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                        {isLent ? 'Dipinjamkan' : 'Meminjam'} · {loan.note} · {formatDateIndo(loan.date)}
+                      </div>
+                    </div>
+                    <div
+                      className={`font-mono font-bold text-xs md:text-sm tabular-nums shrink-0 ${
+                        isLent
+                          ? 'text-amber-600 dark:text-amber-400'
+                          : 'text-rose-600 dark:text-rose-400'
+                      }`}
+                    >
+                      {formatRupiah(loan.amount)}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Read-Only Transaction List (Zero Add/Edit/Delete controls) */}

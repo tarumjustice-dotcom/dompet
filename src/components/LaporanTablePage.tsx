@@ -207,11 +207,11 @@ export const LaporanTablePage: React.FC<LaporanTablePageProps> = ({
   return (
     <div className="min-h-screen pb-16 flex flex-col transition-colors selection:bg-orange-500/20">
       {/* Top Bar: 3 clean zones */}
-      <header className="sticky top-0 z-30 px-4 md:px-8 py-3 backdrop-blur-md bg-opacity-95 border-b border-black/[0.04] dark:border-white/[0.05] print:hidden">
+      <header className="sticky top-0 z-30 px-4 md:px-8 py-3 backdrop-blur-md bg-white/70 dark:bg-slate-900/75 border-b border-black/[0.06] dark:border-white/[0.08] print:hidden">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <a
             href="/"
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-slate-800 dark:text-slate-100"
+            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-black dark:text-white"
           >
             <div className="w-9 h-9 rounded-2xl neu-convex flex items-center justify-center text-orange-500 dark:text-orange-400">
               <Wallet size={18} className="stroke-[2.5]" />
